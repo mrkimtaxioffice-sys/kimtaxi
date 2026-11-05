@@ -14,7 +14,6 @@
   <meta property="og:image" content="og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <!-- ⚠ 카카오톡은 절대주소가 필요합니다: content="https://내도메인/og-image.jpg" 로 바꿔주세요 -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -134,7 +133,7 @@
       </div>
     </section>
 
-    <!-- ③ 후기 — ⚠ 실제 고객이 작성(또는 동의)한 내용만 게재. 근거 보관 -->
+    <!-- ③ 후기 -->
     <section class="section reviews">
       <div class="container">
         <div class="reviews-head">
@@ -253,7 +252,7 @@
       </div>
     </section>
 
-    <!-- ⑤ FAQ + 채널 (2단) — ⚠ 유튜브 채널 주소를 받으면 href 교체 -->
+    <!-- ⑤ FAQ + 채널 (2단) -->
     <section class="section home-faq">
       <div class="container faq-split">
         <div>
@@ -293,15 +292,13 @@
     /* ===== 상담 예약 폼 (index.html 전용) ===== */
 
     // 0) EmailJS 초기화 — 스크립트를 defer로 불러오므로 load 이후 초기화
-    //    ※ 공개키는 원래 노출되는 값입니다. 대신 EmailJS 대시보드 > Account > Security 에서
-    //      'Allowed Origins'에 내 도메인만 등록해 두세요(타 사이트에서 무단 발송 방지).
     const EMAILJS_PUBLIC_KEY = "2iseJXtljrKVXtYDP";
     // defer 스크립트는 DOMContentLoaded 직전에 실행되므로 이 시점에 초기화 (이미지 로딩을 기다리지 않음)
     document.addEventListener("DOMContentLoaded", () => {
       if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
     });
 
-    // 0-1) 공휴일 (주말 외 휴무일) — ⚠ 매년 12월에 다음 해 날짜를 추가해 주세요 (형식 "YYYY-MM-DD")
+    // 0-1) 공휴일 (주말 외 휴무일) — 매년 12월에 다음 해 날짜 추가 (형식 "YYYY-MM-DD")
     const HOLIDAYS = [
       "2026-10-05", // 개천절 대체공휴일
       "2026-10-09", // 한글날
@@ -332,7 +329,8 @@
       <input type="hidden" id="type" value="양수 신청" />
       ${commonFields}
       <div class="input-group"><label for="eduStatus">양수교육</label>
-        <select id="eduStatus">
+        <select id="eduStatus" required>
+          <option value="" disabled selected>선택해 주세요</option>
           <option value="이수 완료">이수 완료</option>
           <option value="이수 전 (일정 안내 필요)">이수 전 (일정 안내 필요)</option>
           <option value="잘 모르겠음">잘 모르겠음</option>
@@ -409,7 +407,7 @@
       if (custom) visitDate.focus();
     });
 
-    // 3) 보안코드 (사람 확인용 간이 장치 — 강력한 스팸 차단은 EmailJS 도메인 제한과 함께 사용)
+    // 3) 보안코드
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     function generateCaptcha() {
       let c = "";
@@ -435,6 +433,9 @@
       const phone = document.getElementById("phone").value.trim();
       if (!name) { showMsg("성함을 입력해 주세요.", ERR); return; }
       if (!/^01[016789]-?\d{3,4}-?\d{4}$/.test(phone)) { showMsg("연락처를 다시 확인해 주세요. (예: 010-1234-5678)", ERR); return; }
+
+      const eduSelect = document.getElementById("eduStatus");
+      if (eduSelect && !eduSelect.value) { showMsg("양수교육 이수 여부를 선택해 주세요.", ERR); return; }
 
       // 예약 날짜 검사: 과거·주말·공휴일 불가
       const dateVal = visitDate.value;

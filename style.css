@@ -435,8 +435,6 @@ button { font-family: inherit; }
 .policy table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: calc(15px * var(--fs, 1)); }
 .policy th, .policy td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .policy th { width: 28%; background: var(--surface); }
-.policy-todo { background: #fff3c4; border: 1px dashed #d9a400; padding: 1px 4px; border-radius: 4px; }
-.policy-alert { background: #fff3c4; border: 1px solid #e5c158; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: calc(15px * var(--fs, 1)); }
 
 @media (max-width: 900px) {
   .page-hero { padding: 48px 0 40px; }
@@ -1330,3 +1328,16 @@ body::before {
 @media (max-width: 900px) {
   body::before { -webkit-mask-image: none; mask-image: none; opacity: .45; }
 }
+
+/* 좁은 휴대폰: 헤더 밀림 방지 */
+@media (max-width: 400px) {
+  .nav-container { padding: 0 12px; gap: 6px; }
+  .brand-name { font-size: 15px; }
+  .fs-dots { display: none; }
+}
+/* 글자를 키워도 긴 이메일·주소가 화면을 밀지 않도록 */
+.loc-list dd { min-width: 0; overflow-wrap: anywhere; }
+.policy table { table-layout: fixed; }
+.policy th, .policy td { overflow-wrap: anywhere; }
+/* 글자를 키워도 후기 제목 옆 안내가 화면을 밀지 않도록 */
+@media (max-width: 400px) { .reviews-head { flex-wrap: wrap; } }

@@ -133,44 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ================================
-     3) 자주 받는 상담 (주제 목록)
-        ※ 기존 '실시간 접수' 목록은 실제 접수 데이터가 아닌
-          고정 데이터에 오늘 날짜를 붙여 보여주던 방식이라
-          기만적 광고 소지가 있어 '상담 주제 안내'로 바꿨습니다.
-  ================================ */
-  const list = document.getElementById("topicList");
-  if (list) {
-    const topics = [
-      { tag: "sell", label: "양도", text: "지금 번호판 시세가 얼마인가요?" },
-      { tag: "buy",  label: "양수", text: "법인택시 경력 없어도 양수 가능한가요?" },
-      { tag: "buy",  label: "양수", text: "양수교육은 언제 받는 게 좋을까요?" },
-      { tag: "sell", label: "양도", text: "차량까지 같이 넘기면 얼마나 받나요?" },
-      { tag: "etc",  label: "서류", text: "양도·양수 때 어떤 서류가 필요한가요?" },
-      { tag: "buy",  label: "양수", text: "계약금·잔금 일정은 어떻게 잡나요?" },
-      { tag: "sell", label: "양도", text: "급하게 정리해야 하는데 얼마나 걸리나요?" },
-      { tag: "etc",  label: "기타", text: "미터기·카드단말기 업체 소개 가능한가요?" },
-      { tag: "buy",  label: "양수", text: "조합 가입은 어떻게 진행되나요?" },
-      { tag: "etc",  label: "기타", text: "상담만 받아도 비용이 드나요?" },
-    ];
-
-    const frag = document.createDocumentFragment();
-    topics.forEach((t) => {
-      const li = document.createElement("li");
-      li.className = "consult-item";
-      li.innerHTML = `
-        <div class="consult-left">
-          <span class="consult-name"></span>
-        </div>
-        <span class="consult-tag ${t.tag}"></span>`;
-      li.querySelector(".consult-name").textContent = t.text;
-      li.querySelector(".consult-tag").textContent = t.label;
-      frag.appendChild(li);
-    });
-    list.innerHTML = "";
-    list.appendChild(frag);
-  }
-
-  /* ================================
      5) 등장 애니메이션 (.fade-up 클래스를 직접 붙인 요소용 — 기존 호환)
   ================================ */
   const fadeEls = document.querySelectorAll(".fade-up");
@@ -524,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ✦ 숫자 카운트업 (소개 페이지 5년+ / 1,200+) */
+  /* ✦ 숫자 카운트업 (소개 페이지) */
   function initCountUp() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     document.querySelectorAll(".stat-row strong").forEach((el) => {
