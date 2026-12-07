@@ -5,21 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>양수교육 안내 | 김군 개인택시 상담소</title>
   <meta name="description" content="개인택시 양수교육 안내. 신청 자격, 교육 장소·기간·비용, 신청 방법과 준비물을 한눈에 정리했습니다." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#fffdf9" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="김군 개인택시 상담소" />
   <meta property="og:title" content="양수교육 안내 | 김군 개인택시 상담소" />
   <meta property="og:description" content="자격·장소·기간·추첨 신청 — 개인택시 양수교육 한눈에 보기" />
-  <meta property="og:image" content="og-image.jpg" />
+  <meta property="og:url" content="https://busankimtaxi.com/education.html" />
+  <meta property="og:image" content="https://busankimtaxi.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="김군 개인택시 상담소 — 부산 개인택시 양도·양수 상담, 010-5555-9156" />
 
+  <link rel="canonical" href="https://busankimtaxi.com/education.html" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
   <!-- 글자 크기 설정을 화면이 그려지기 전에 적용 (깜빡임 방지) -->
@@ -27,7 +31,60 @@
 </head>
 <body id="top" class="page-education">
 
-  <div id="header"></div>
+  <!-- ▼ 헤더 (원본 header.html — 메뉴를 바꾸면 7개 페이지 모두 똑같이) -->
+  <div id="header">
+  <header class="main-header">
+    <div class="nav-container">
+
+      <!-- 공식 로고 + 상호 -->
+      <a href="index.html" class="brand" aria-label="김군 개인택시 상담소 홈">
+        <span class="brand-logo"><img src="img/logo.webp" alt="" width="68" height="52" /></span>
+        <span class="brand-name">김군 <b>개인택시 상담소</b></span>
+      </a>
+
+      <nav class="nav-menu" aria-label="주 메뉴">
+        <a href="index.html">홈</a>
+        <a href="about.html">소개</a>
+        <a href="services.html">서비스</a>
+        <a href="education.html">양수교육</a>
+        <a href="faq.html">자주 묻는 질문</a>
+        <a href="location.html">오시는 길</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:01055559156" class="nav-tel" aria-label="전화 상담 010-5555-9156">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> 010-5555-9156
+        </a>
+        <a href="index.html#consult" class="btn-ink btn-sm">상담 예약</a>
+      </div>
+
+      <!-- 글자 크기 버튼 (보통 → 크게 → 아주 크게) -->
+      <button type="button" class="fs-btn" aria-label="글자 크기 키우기 (현재: 보통)" title="글자 크기">
+        <span class="fs-ga" aria-hidden="true">가</span><span class="fs-plus" aria-hidden="true">+</span>
+        <span class="fs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <button type="button" class="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">홈</a>
+      <a href="about.html">소개</a>
+      <a href="services.html">서비스</a>
+      <a href="education.html">양수교육</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="location.html">오시는 길</a>
+      <div class="mobile-actions">
+        <a href="tel:01055559156" class="mobile-btn tel">전화 상담 010-5555-9156</a>
+        <a href="https://open.kakao.com/o/sWi4vySh" target="_blank" rel="noopener" class="mobile-btn kakao">카카오톡 상담</a>
+        <a href="index.html#consult" class="mobile-btn">상담 예약</a>
+      </div>
+    </div>
+  </header>
+  </div>
+  <!-- ▲ 헤더 -->
 
   <main>
     <section class="page-hero">
@@ -46,7 +103,7 @@
         </div>
         <ul class="feature-list">
           <li><span class="feature-icon"><i class="fa-solid fa-car" aria-hidden="true"></i></span><div><h3>무사고 운전경력 5년</h3><p>경찰청 기록 기준입니다. 경미한 사고라도 기록이 있으면 그 시점부터 다시 계산될 수 있어 미리 확인이 필요합니다.</p></div></li>
-          <li><span class="feature-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3>양수교육 이수</h3><p>한국교통안전공단 교통안전체험교육센터의 개인택시 양수교육(5일 과정)을 수료해야 합니다.</p></div></li>
+          <li><span class="feature-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><div><h3>양수교육 이수</h3><p>한국교통안전공단 교통안전체험교육센터의 개인택시 양수교육을 수료해야 합니다. 일반은 <strong>5일 과정</strong>이고, 요건을 갖춘 일반택시 경력자와 재교육 대상자는 <strong>2일 과정</strong>으로 신청할 수 있습니다.</p></div></li>
           <li><span class="feature-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><div><h3>택시운전자격</h3><p>택시운전자격시험에 합격해 자격을 갖추고 있어야 양수 인가 심사를 통과할 수 있습니다.</p></div></li>
         </ul>
       </div>
@@ -59,8 +116,8 @@
           <tbody>
             <tr><th scope="row">주관</th><td>한국교통안전공단 교통안전체험교육센터</td></tr>
             <tr><th scope="row">교육 장소</th><td>경기 화성 또는 경북 상주 센터 중 선택<small>부산에서는 상주 센터가 비교적 가깝습니다.</small></td></tr>
-            <tr><th scope="row">교육 기간</th><td>5일 과정 (이론 + 실기)</td></tr>
-            <tr><th scope="row">교육비</th><td>약 52만 원 (2026년 안내 기준)<small>숙박·식비 포함 여부와 최신 금액은 공단 공지를 꼭 확인하세요.</small></td></tr>
+            <tr><th scope="row">교육 과정</th><td><strong>일반 과정</strong> 5일 (40시간)<br><strong>경력자·재교육 과정</strong> 2일 (16시간)<small>2일 과정은 요건을 갖춘 일반택시 경력자와 재교육 대상자만 신청할 수 있습니다. 내가 어느 과정인지 헷갈리시면 상담 때 함께 확인해 드립니다.</small></td></tr>
+            <tr><th scope="row">교육비</th><td><strong>전화 상담으로 안내해 드립니다.</strong> <a href="tel:01055559156" class="text-link">010-5555-9156</a><small>과정별 교육비와 식비·숙박비 등 비용 관련 내용은 전화로 자세히 안내해 드립니다.</small></td></tr>
             <tr><th scope="row">신청 방법</th><td>공단 교육 홈페이지 <strong>온라인 신청만 가능</strong> (현장 접수 불가)</td></tr>
             <tr><th scope="row">선정 방식</th><td><strong>추첨제</strong> — 회차별 <strong>신청 기간 안에</strong> 신청한 분 중에서 추첨으로 교육 대상자를 정합니다.<small>먼저 신청한다고 유리하지 않습니다. 신청 기간을 놓치지 않는 것이 중요합니다.</small></td></tr>
             <tr><th scope="row">교육 일정</th><td>공단이 회차별 신청 기간과 교육 일정을 정기적으로 공지합니다.<small>당첨되면 안내된 기한 안에 교육비를 결제해야 확정됩니다.</small></td></tr>
@@ -68,16 +125,16 @@
           </tbody>
         </table>
         <a href="https://tslms.kotsa.or.kr" target="_blank" rel="noopener" class="btn-ink btn-official"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> 공단 교육 홈페이지에서 일정 확인하기</a>
-        <p class="note-small">※ 2026년 10월 기준 안내입니다. 일정·비용·유효기간은 공단 사정에 따라 바뀔 수 있으며, 최종 기준은 한국교통안전공단 공지입니다.</p>
+        <p class="note-small">※ 2026년 12월 기준 안내입니다. 과정·일정·유효기간은 공단 사정에 따라 바뀔 수 있으며, 최종 기준은 한국교통안전공단 공지입니다.</p>
       </div>
     </section>
 
-    <section class="section road-section" style="background:#fff">
+    <section class="section road-section plain">
       <div class="container">
         <h2 class="title center">신청부터 양수까지 4단계</h2>
         <p class="lead center">추첨제라 원하는 회차에 바로 된다는 보장이 없습니다. 교육 시기와 매물 시기를 여유 있게 맞추는 것이 핵심입니다.</p>
         <ol class="road-steps">
-          <li><span class="step-no">1</span><h3>자격 확인</h3><p>무사고 경력·운전자격 확인</p></li>
+          <li><span class="step-no">1</span><h3>자격 확인</h3><p>무사고 경력·운전자격 확인, 5일·2일 과정 중 내 과정 확인</p></li>
           <li><span class="step-no">2</span><h3>회차 고르기</h3><p>매물 시기와 맞는 회차·신청 기간 확인</p></li>
           <li><span class="step-no">3</span><h3>기간 내 신청·추첨</h3><p>신청 기간 안에 신청 → 당첨 시 결제</p></li>
           <li><span class="step-no">4</span><h3>수료 후 양수</h3><p>유효기간 안에 계약·인가</p></li>
@@ -92,10 +149,11 @@
           <ul class="todo-list">
             <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 운전경력증명서로 무사고 기간 확인 (정부24·경찰서 발급)</li>
             <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 택시운전자격 보유 여부 확인</li>
+            <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 일반 5일 과정인지, 경력자·재교육 2일 과정 대상인지 확인</li>
             <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 공단 교육 홈페이지 회원가입 미리 해두기</li>
             <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 희망 회차의 신청 기간 달력에 표시해 두기</li>
-            <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 당첨 발표 후 바로 결제할 수단 준비 (카드·계좌)</li>
-            <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 5일간 생업·운행 일정 비워두기</li>
+            <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 당첨 발표 후 바로 결제할 수단 준비 (교육비는 전화 상담으로 안내)</li>
+            <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 교육 기간(5일 또는 2일) 동안 생업·운행 일정 비워두기</li>
             <li><i class="fa-regular fa-square-check" aria-hidden="true"></i> 교육 센터까지 이동·숙박 계획</li>
           </ul>
         </div>
@@ -110,7 +168,65 @@
     </section>
   </main>
 
-  <div id="footer"></div>
+  <!-- ▼ 푸터 (원본 footer.html — 바꾸면 7개 페이지 모두 똑같이) -->
+  <div id="footer">
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo"><img src="img/logo.webp" alt="김군 개인택시 상담소 공식 로고" width="76" height="58" loading="lazy" /></span>
+          <div>
+            <strong>김군 개인택시 상담소</strong>
+            <p>부산 개인택시 양도·양수 상담</p>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:01055559156" class="footer-tel">010-5555-9156</a>
+          <p>평일 09:00–18:00 (주말·공휴일 휴무)<br>부산 동래구 충렬사로 84-1 1층</p>
+        </div>
+      </div>
+
+      <!-- 김군 채널 (모든 페이지 하단 공통) -->
+      <div class="footer-channels">
+        <p>김군 채널에서 시세 소식 받아보기</p>
+        <div class="fc-row">
+          <a href="https://blog.naver.com/mrkim_taxioffice" target="_blank" rel="noopener" style="--ch:#03c75a"><i class="fa-solid fa-blog" aria-hidden="true"></i> 김군 블로그</a>
+          <a href="https://blog.naver.com/mrkim_taxikimyang" target="_blank" rel="noopener" style="--ch:#00a19a"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> 김양 블로그</a>
+          <a href="https://www.youtube.com/results?search_query=%EB%B6%80%EC%82%B0%EA%B0%9C%EC%9D%B8%ED%83%9D%EC%8B%9C%EC%83%81%EB%8B%B4%EC%86%8C" target="_blank" rel="noopener" style="--ch:#e62117"><i class="fa-brands fa-youtube" aria-hidden="true"></i> 유튜브</a>
+          <a href="https://cafe.naver.com/busantaximembers" target="_blank" rel="noopener" style="--ch:#2db400"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i> 기사님 카페</a>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="바로가기">
+        <a href="privacy.html" class="privacy-link">개인정보처리방침</a>
+        <a href="education.html">양수교육 안내</a>
+        <a href="location.html">오시는 길</a>
+      </nav>
+
+      <div class="biz-info">
+        <span>상호: 김군 개인택시 상담소</span>
+        <span>대표: 김광일</span>
+        <span>사업자등록번호: 172-22-02270</span>
+        <span>이메일: mrkim_taxioffice@naver.com</span>
+      </div>
+      <p class="copyright">&copy; <span id="copyYear">2026</span> 김군 개인택시 상담소. 본 사이트의 콘텐츠는 김군 상담소의 자산입니다.</p>
+    </div>
+
+    <!-- 모바일 하단 고정 바 (900px 이하에서만 보임) -->
+    <nav class="mbar" aria-label="빠른 상담">
+      <a href="tel:01055559156" class="mbar-call"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>전화</span></a>
+      <a href="https://open.kakao.com/o/sWi4vySh" target="_blank" rel="noopener" class="mbar-kakao"><i class="fa-solid fa-comment" aria-hidden="true"></i><span>카톡</span></a>
+      <a href="index.html#consult" class="mbar-book"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>상담 예약</span></a>
+    </nav>
+
+    <!-- PC용 떠 있는 버튼 -->
+    <div class="floating-btns">
+      <a href="https://open.kakao.com/o/sWi4vySh" target="_blank" rel="noopener" class="float-btn kakao" aria-label="카카오톡 상담 (새 창)"><i class="fa-solid fa-comment" aria-hidden="true"></i></a>
+      <a href="tel:01055559156" class="float-btn call" aria-label="전화 상담 010-5555-9156"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+  </div>
+  <!-- ▲ 푸터 -->
   <script src="script.js"></script>
 </body>
 </html>

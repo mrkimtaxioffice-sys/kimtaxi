@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>그림 점검 | 김군 개인택시 상담소</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #f5f5f2; color: #1c1f23; font-size: 17px; line-height: 1.6; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .note { color: #5e6369; margin: 0 0 20px; }
+  .sum { padding: 14px 18px; border-radius: 12px; font-weight: 800; margin-bottom: 20px; background: #fff; border: 2px solid #1c1f23; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; border: 3px solid #e3e4e0; }
+  .card.ok { border-color: #2e7d32; } .card.warn { border-color: #d9a400; } .card.bad { border-color: #b3261e; }
+  .card h2 { font-size: 18px; margin: 0 0 2px; }
+  .path { font-family: Consolas, monospace; font-size: 14px; color: #3a3f45; word-break: break-all; }
+  .where { font-size: 14px; color: #5e6369; margin: 4px 0 10px; }
+  .status { font-weight: 800; margin-top: 10px; }
+  .ok .status { color: #2e7d32; } .warn .status { color: #9a7400; } .bad .status { color: #b3261e; }
+  .prev { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .prev img { max-width: 100%; max-height: 160px; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 16px 16px; border: 1px solid #ddd; }
+  .crop { background-color: #16263a; background-size: cover; background-repeat: no-repeat; border-radius: 10px; position: relative; }
+  .crop span { position: absolute; left: 6px; bottom: 6px; font-size: 12px; color: #fff; background: rgba(0,0,0,.55); padding: 1px 6px; border-radius: 6px; }
+  .detail { font-size: 14px; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <h1>홈페이지 그림 점검</h1>
+  <p class="note">홈페이지가 쓰는 그림을 하나씩 불러와 봅니다. <b>빨간 칸</b>은 그림 파일을 못 찾은 것(이름·폴더·확장자 확인), <b>노란 칸</b>은 파일은 있지만 비율이 예상과 달라 어색하게 보일 수 있는 것입니다. 이 화면을 캡처해서 보내 주세요.</p>
+  <div class="sum" id="sum">점검 중…</div>
+  <div class="grid" id="grid"></div>
+
+<script>
+// [경로, 쓰는 곳, 예상 가로, 예상 세로, 자르기 미리보기 종류]
+const LIST = [
+  ["img/logo.webp", "모든 페이지 머리·바닥 로고, 소개 페이지", 601, 462],
+  ["img/plate-blank.webp", "홈 첫 화면 번호판 (빈 판)", 1200, 432],
+  ["img/taxi-3d.webp", "홈 번호판 옆 택시, 진행 4단계 도로 위 택시, 작은 카드", 720, 491],
+  ["img/calendar-3d.webp", "홈 작은 카드, 양수교육 페이지 팁 상자", 480, 441],
+  ["img/document-3d.webp", "홈 작은 카드", 480, 632],
+  ["img/season-winter.webp", "홈 '겨울 상담 시즌' 카드 배경 + 소개 페이지 사진 (가로로 긴 그림, 글자 없이)", 1536, 1024, "season"],
+  ["img/map.png", "오시는 길 지도", 427, 419],
+  ["og-image.jpg", "카톡·페이스북 공유 미리보기", 1200, 630],
+  ["favicon-32.png", "브라우저 탭 아이콘", 32, 32],
+  ["apple-touch-icon.png", "아이폰 홈 화면 아이콘", 180, 180],
+  ["favicon.ico", "브라우저 탭 아이콘 (예전 방식)", 48, 48],
+];
+
+const grid = document.getElementById("grid");
+let done = 0, bad = 0, warn = 0;
+
+function finish() {
+  if (++done < LIST.length) return;
+  const s = document.getElementById("sum");
+  s.textContent = bad === 0 && warn === 0
+    ? "✅ 모든 그림을 정상적으로 찾았습니다."
+    : `점검 결과: 못 찾은 그림 ${bad}개 · 비율 확인 필요 ${warn}개`;
+  s.style.borderColor = bad ? "#b3261e" : warn ? "#d9a400" : "#2e7d32";
+}
+
+LIST.forEach(([path, where, ew, eh, kind]) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h2>${path.split("/").pop()}</h2><div class="path">/${path}</div><div class="where">${where}</div><div class="prev"></div><div class="status">불러오는 중…</div><div class="detail"></div>`;
+  grid.appendChild(card);
+  const prev = card.querySelector(".prev"), st = card.querySelector(".status"), dt = card.querySelector(".detail");
+  const img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const diff = Math.abs(w / h - ew / eh) / (ew / eh);
+    prev.appendChild(img);
+    if (kind === "season") {
+      // 실제 홈 카드(PC 세로형·휴대폰 가로형)와 소개 사진처럼 잘라서 보여줌
+      [["PC 카드", 110, 200, "68% center"], ["휴대폰 카드", 200, 120, "68% center"], ["소개 사진", 192, 120, "72% center"]].forEach(([t, cw, ch, pos]) => {
+        const c = document.createElement("div");
+        c.className = "crop";
+        c.style.cssText = `width:${cw}px;height:${ch}px;background-image:url('${path}');background-position:${pos}`;
+        c.innerHTML = `<span>${t}</span>`;
+        prev.appendChild(c);
+      });
+    }
+    // 계절 그림은 가로로 긴 그림이면 됨(가로÷세로 1.3~2.0), 나머지는 예상 비율과 8% 이상 다르면 경고
+    const off = kind === "season" ? (w / h < 1.3 || w / h > 2.0) : diff > 0.08;
+    if (off) {
+      card.classList.add("warn"); warn++;
+      st.textContent = "⚠ 파일은 있음 · 비율이 예상과 다름";
+    } else {
+      card.classList.add("ok");
+      st.textContent = "✅ 정상";
+    }
+    dt.textContent = `실제 크기 ${w}×${h} (예상 비율 ${ew}×${eh})`;
+    finish();
+  };
+  img.onerror = () => {
+    card.classList.add("bad"); bad++;
+    st.textContent = "❌ 파일을 찾지 못함";
+    dt.textContent = "폴더 위치, 파일 이름(대·소문자), 확장자(.webp/.png/.jpg)가 정확히 같은지 확인하세요.";
+    finish();
+  };
+  img.src = path + "?v=" + Date.now(); // 예전 그림이 남아 있지 않도록 새로 불러옴
+  img.alt = path;
+});
+</script>
+</body>
+</html>

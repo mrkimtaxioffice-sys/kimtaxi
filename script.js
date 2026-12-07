@@ -1,8 +1,10 @@
 // script.js — 김군 개인택시 상담소 공통 스크립트
 // 2026.10 업그레이드: 마이크로 인터랙션 레이어 추가 (아래 ✦ 표시 구역)
+// 2026.12 겨울 테마 · 안 쓰는 코드 정리
 //
-// 동작 확인: 반드시 웹서버(호스팅 또는 VS Code Live Server 등)로 열어야 합니다.
-//            파일을 더블클릭(file://)으로 열면 header/footer를 불러오지 못합니다.
+// 2026.12 정리: 헤더·푸터를 각 페이지에 직접 넣었습니다(검색 로봇이 메뉴·연락처를 읽도록).
+//            원본은 header.html·footer.html이며, 메뉴를 바꾸면 7개 페이지에 똑같이 붙여 넣으세요.
+//            페이지에 헤더·푸터가 비어 있으면 예전처럼 header.html·footer.html을 불러옵니다.
 
 /* ─── 설정 ─── */
 // PC(마우스 사용 기기)에서 전화번호를 누르면 전화 대신 '번호 복사 + 안내'를 띄웁니다.
@@ -45,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadPartial(url, targetSelector) {
     const target = document.querySelector(targetSelector);
     if (!target) return Promise.resolve(null);
+    if (target.firstElementChild) return Promise.resolve(target); // 페이지에 이미 들어 있음
     return fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`${url} 불러오기 실패 (${res.status})`);
@@ -82,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 현재 페이지 메뉴 active
     let path = window.location.pathname.split("/").pop().split("?")[0];
     if (!path) path = "index.html";
+    if (!path.endsWith(".html")) path += ".html"; // GitHub Pages는 /education 처럼 .html 없이도 열림
     document.querySelectorAll(".nav-menu a, .mobile-menu > a").forEach((link) => {
       if (link.getAttribute("href") === path) {
         link.classList.add("active");
@@ -120,41 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ================================
-     2) 상담 신청 버튼 → 폼으로 부드럽게 이동 (index.html 안에서만)
-  ================================ */
-  const consultSection = document.getElementById("consult");
-  if (consultSection) {
-    document.querySelectorAll('.btn.consult[href="#consult"]').forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        consultSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-      });
-    });
-  }
-
-  /* ================================
-     5) 등장 애니메이션 (.fade-up 클래스를 직접 붙인 요소용 — 기존 호환)
-  ================================ */
-  const fadeEls = document.querySelectorAll(".fade-up");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    fadeEls.forEach((el) => observer.observe(el));
-  } else {
-    fadeEls.forEach((el) => el.classList.add("visible"));
-  }
-
-  /* ================================
-     6) FAQ 아코디언 (index.html / faq.html 공통)
+     2) FAQ 아코디언 (index.html / faq.html 공통)
   ================================ */
   document.querySelectorAll(".faq-question").forEach((btn, idx) => {
     if (btn.dataset.bound) return;
@@ -219,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ✦ 버튼 물결(ripple) + 터치 진동 — 헤더·푸터 포함 전체에 위임 방식으로 적용 */
   function initRipple() {
     const SEL = ".btn-ink, .btn-line, .btn-yellow, .btn-line-light, .btn-kakao, .btn-map, .mobile-btn, " +
-                ".toggle-btn, .ch-cta, .fc-row a, .faq-jump a, .hero-channels a, .float-btn, .mbar a, .fs-btn";
+                ".toggle-btn, .fc-row a, .faq-jump a, .float-btn, .mbar a, .fs-btn";
     document.addEventListener("pointerdown", (e) => {
       const el = e.target.closest(SEL);
       if (!el) return;
@@ -434,9 +404,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function initReveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
     const SEL = [
-      ".section .title", ".section .lead", ".feature-list li", ".quick-item", ".channel", ".review",
+      ".section .title", ".section .lead", ".feature-list li", ".review",
       ".service-block", ".box", ".aside-block", ".form-card", ".stat-row > div", ".faq-item", ".faq-cat h2",
-      ".cta-band", ".ceo-note > *", ".intro-photo", ".loc-list > div", ".info-table", ".autumn-band",
+      ".cta-band", ".ceo-note > *", ".intro-photo", ".loc-list > div", ".info-table",
       ".bento-card", ".channel-card",
     ].join(",");
     const els = [...document.querySelectorAll(SEL)].filter((el) => !el.closest(".home-hero, .page-hero, .road-steps") && !el.parentElement.closest(".mi-reveal"));
@@ -515,10 +485,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ✦ 카드·버튼에 스포트라이트·기울기·자석·화살표 연결 */
   function initPointerFx() {
-    document.querySelectorAll(".quick-item, .aside-block, .service-block, .box, .cta-band, .review, .feature-list li, .form-card, .bento-road, .bento-mini")
+    document.querySelectorAll(".aside-block, .service-block, .box, .cta-band, .review, .feature-list li, .form-card, .bento-road, .bento-mini")
       .forEach((el) => spotlight(el));
-    document.querySelectorAll(".channel").forEach((el) => { spotlight(el, false); tilt(el, 5); });
-    document.querySelectorAll(".hero-actions a, .cta-actions a, .band-copy .btn-yellow, .season-copy .btn-yellow, .loc-actions a, .box.tip .btn-ink")
+    document.querySelectorAll(".hero-actions a, .cta-actions a, .season-copy .btn-yellow, .loc-actions a, .box.tip .btn-ink")
       .forEach((el) => magnet(el));
 
     // 번호판: 마우스 방향으로 기울어짐
@@ -619,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // 제출 버튼 상태: 전송 중 → 스피너, 성공 → 초록 + 단풍, 실패 → 흔들림
+    // 제출 버튼 상태: 전송 중 → 스피너, 성공 → 초록 + 계절 아이콘, 실패 → 흔들림
     const btn = document.getElementById("submitBtn");
     const msg = document.getElementById("submitMsg");
     if (btn) {
@@ -633,7 +602,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!reduceMotion) replay(msg, "mi-msg");
         if (t.startsWith("✅")) {
           btn.classList.add("is-success");
-          leafBurst(btn);
+          seasonBurst(btn);
           vibrate([12, 60, 12]);
           setTimeout(() => btn.classList.remove("is-success"), 2600);
           form.querySelectorAll(".is-valid").forEach((g) => g.classList.remove("is-valid"));
@@ -645,27 +614,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* ✦ 예약 성공 시 단풍잎이 톡 터져 떨어짐 */
-  function leafBurst(origin) {
+  /* ✦ 예약 성공 시 계절 아이콘(지금: 눈송이)이 톡 터져 떨어짐 — 아이콘·색은 style.css 맨 위 계절 설정 */
+  function seasonBurst(origin) {
     if (reduceMotion) return;
     const r = origin.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const colors = ["#b8452b", "#d9a400", "#f6c21c", "#c96a2c", "#8a3a1e"];
+    const cs = getComputedStyle(root);
+    const icon = cs.getPropertyValue("--burst-icon").trim() || "fa-star";
+    const list = cs.getPropertyValue("--burst-colors").trim().split(/\s+/).filter(Boolean);
+    const colors = list.length ? list : ["#f6c21c", "#1c1f23"];
     for (let i = 0; i < 18; i++) {
-      const leaf = document.createElement("i");
-      leaf.className = "fa-solid fa-leaf mi-leaf";
-      leaf.setAttribute("aria-hidden", "true");
+      const piece = document.createElement("i");
+      piece.className = `fa-solid ${icon} mi-burst`;
+      piece.setAttribute("aria-hidden", "true");
       const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2;
       const dist = 80 + Math.random() * 120;
       const xm = cx + Math.cos(ang) * dist, ym = cy + Math.sin(ang) * dist;
-      leaf.style.cssText = [
+      piece.style.cssText = [
         `--x0:${cx}px`, `--y0:${cy}px`, `--xm:${xm}px`, `--ym:${ym}px`,
         `--x1:${xm + (Math.random() - 0.5) * 120}px`, `--y1:${ym + 180 + Math.random() * 160}px`,
         `--r:${(Math.random() - 0.5) * 720}deg`, `--s:${14 + Math.random() * 12}px`,
         `--c:${colors[i % colors.length]}`, `--t:${1.4 + Math.random() * 0.8}s`,
       ].join(";");
-      document.body.appendChild(leaf);
-      leaf.addEventListener("animationend", () => leaf.remove());
+      document.body.appendChild(piece);
+      piece.addEventListener("animationend", () => piece.remove());
     }
   }
 
@@ -690,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fill.style.setProperty("--pct", (n / items.length).toFixed(3));
       countEl.textContent = n === 0 ? "눌러서 체크해 보세요" : `${n} / ${items.length} 준비 완료`;
       if (byUser && n === items.length) {
-        toast('<i class="fa-solid fa-leaf" aria-hidden="true"></i> 준비 끝! 이제 교육 회차를 잡아볼까요?');
+        toast('<i class="fa-solid fa-circle-check" aria-hidden="true"></i> 준비 끝! 이제 교육 회차를 잡아볼까요?');
       }
     };
 
